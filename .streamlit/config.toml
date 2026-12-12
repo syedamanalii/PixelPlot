@@ -1,0 +1,34 @@
+[theme]
+base = "light"
+primaryColor = "#E8590C"
+backgroundColor = "#FBF8F1"
+secondaryBackgroundColor = "#F3EDE2"
+textColor = "#2B2A28"
+borderColor = "#E3DACB"
+font = "Nunito, Segoe UI, system-ui, sans-serif"
+headingFont = "Caveat, Nunito, cursive"
+baseRadius = "0.7rem"
+showSidebarBorder = true
+
+[[theme.fontFaces]]
+family = "Nunito"
+url = "app/static/Nunito.woff"
+weight = "200 1000"
+
+[[theme.fontFaces]]
+family = "Caveat"
+url = "app/static/Caveat.woff"
+weight = "400 700"
+
+[theme.sidebar]
+backgroundColor = "#F6F1E7"
+
+[server]
+runOnSave = false
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

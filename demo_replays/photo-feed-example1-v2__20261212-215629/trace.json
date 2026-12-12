@@ -1,0 +1,90 @@
+{
+  "name": "photo-feed-example1-v2",
+  "model": "gemini-3.5-flash-lite",
+  "topic": "similar to instagram and pinterestpicture liking and buying application with multive options",
+  "created": "2026-12-12 16:26",
+  "steps": [
+    {
+      "iteration": 0,
+      "html": "v0.html",
+      "screenshot": "v0.png",
+      "score": 10,
+      "iou": 0.2569,
+      "missing_regions": [
+        "block at top-center, full-width (x 0.02-0.98, y 0.00-0.09)",
+        "block at upper-center, medium (x 0.36-0.65, y 0.22-0.34)",
+        "block at upper-center, medium (x 0.36-0.64, y 0.31-0.39)",
+        "text at top-center, medium (x 0.26-0.68, y 0.11-0.16)",
+        "image at lower-center, medium (x 0.32-0.70, y 0.71-0.75)",
+        "block at top-right, narrow (x 0.85-0.94, y 0.11-0.16)",
+        "block at lower-center, narrow (x 0.41-0.52, y 0.78-0.82)",
+        "image at top-left, narrow (x 0.06-0.16, y 0.11-0.15)"
+      ],
+      "review": {
+        "missing_components": [
+          "[geometry] block region at top-center, full-width (x 0.02-0.98, y 0.00-0.09) has no matching element",
+          "[geometry] block region at upper-center, medium (x 0.36-0.65, y 0.22-0.34) has no matching element"
+        ],
+        "alignment_errors": [],
+        "fix_instructions": [
+          "Fix: [geometry] block region at top-center, full-width (x 0.02-0.98, y 0.00-0.09) has no matching element",
+          "Fix: [geometry] block region at upper-center, medium (x 0.36-0.65, y 0.22-0.34) has no matching element"
+        ],
+        "layout_score": 10
+      },
+      "accepted": true,
+      "note": "first version",
+      "seconds": 36.52,
+      "tokens": 7883
+    },
+    {
+      "iteration": 1,
+      "html": "v1.html",
+      "screenshot": "v1.png",
+      "score": 10,
+      "iou": 0.2996,
+      "missing_regions": [
+        "block at top-center, full-width (x 0.02-0.98, y 0.00-0.09)",
+        "block at upper-center, medium (x 0.36-0.65, y 0.22-0.34)",
+        "block at upper-center, medium (x 0.36-0.64, y 0.31-0.39)",
+        "text at top-center, medium (x 0.26-0.68, y 0.11-0.16)",
+        "image at lower-center, medium (x 0.32-0.70, y 0.71-0.75)",
+        "block at top-right, narrow (x 0.85-0.94, y 0.11-0.16)",
+        "image at top-left, narrow (x 0.06-0.16, y 0.11-0.15)",
+        "block at top-right, narrow (x 0.73-0.82, y 0.11-0.15)"
+      ],
+      "review": {
+        "missing_components": [
+          "[geometry] block region at top-center, full-width (x 0.02-0.98, y 0.00-0.09) has no matching element",
+          "[geometry] block region at upper-center, medium (x 0.36-0.65, y 0.22-0.34) has no matching element"
+        ],
+        "alignment_errors": [],
+        "fix_instructions": [
+          "Fix: [geometry] block region at top-center, full-width (x 0.02-0.98, y 0.00-0.09) has no matching element",
+          "Fix: [geometry] block region at upper-center, medium (x 0.36-0.65, y 0.22-0.34) has no matching element"
+        ],
+        "layout_score": 10
+      },
+      "accepted": true,
+      "note": "kept: not worse than v0",
+      "seconds": 20.13,
+      "tokens": 3664
+    },
+    {
+      "iteration": 2,
+      "html": "v2.html",
+      "screenshot": "v2.png",
+      "edit": "the cart on the top right should increase depending upon the amount of pictures i am adding to cart, the cart should be empty at first then increase in numbers, make it app like interference",
+      "diff": "edit_v2.diff",
+      "accepted": true,
+      "note": "your edit, 275 line(s) changed",
+      "seconds": 15.83,
+      "tokens": 3731
+    }
+  ],
+  "best": 1,
+  "final": 2,
+  "stop_reason": "reached max iterations",
+  "total_seconds": 72.5,
+  "total_tokens": 15278
+}

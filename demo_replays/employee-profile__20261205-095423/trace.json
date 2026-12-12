@@ -1,0 +1,95 @@
+{
+  "name": "employee-profile",
+  "model": "gemini-3.5-flash-lite",
+  "topic": "Employee profile with assigned projects, hiring summary, resume, contacts, and report summary",
+  "created": "2026-12-05 04:24",
+  "steps": [
+    {
+      "iteration": 0,
+      "html": "v0.html",
+      "screenshot": "v0.png",
+      "score": 9,
+      "iou": 0.2119,
+      "missing_regions": [
+        "image at lower-left, medium (x 0.03-0.28, y 0.48-0.85)",
+        "image at lower-right, medium (x 0.72-0.93, y 0.66-0.82)",
+        "text at bottom-right, medium (x 0.72-0.95, y 0.92-0.97)",
+        "block at middle-right, narrow (x 0.72-0.81, y 0.46-0.57)",
+        "block at middle-right, narrow (x 0.75-0.90, y 0.52-0.58)",
+        "text at top-left, narrow (x 0.07-0.22, y 0.03-0.07)",
+        "block at top-left, narrow (x 0.17-0.25, y 0.05-0.10)",
+        "text at top-left, narrow (x 0.08-0.20, y 0.08-0.11)"
+      ],
+      "review": {
+        "missing_components": [
+          "[geometry] image region at lower-left, medium (x 0.03-0.28, y 0.48-0.85) has no matching element",
+          "[geometry] image region at lower-right, medium (x 0.72-0.93, y 0.66-0.82) has no matching element",
+          "[geometry] text region at bottom-right, medium (x 0.72-0.95, y 0.92-0.97) has no matching element"
+        ],
+        "alignment_errors": [
+          "The footer content is split with left and right text awkwardly instead of a simple unified footer layout as seen in the sketch."
+        ],
+        "fix_instructions": [
+          "Wrap the footer content in a container with class flex justify-between items-center px-6 py-4 border-t text-sm text-gray-500 to match the sketch footer structure."
+        ],
+        "layout_score": 9
+      },
+      "accepted": true,
+      "note": "first version",
+      "seconds": 18.81,
+      "tokens": 2980
+    },
+    {
+      "iteration": 1,
+      "html": "v1.html",
+      "screenshot": "v1.png",
+      "score": 9,
+      "iou": 0.2147,
+      "missing_regions": [
+        "image at lower-left, medium (x 0.03-0.28, y 0.48-0.85)",
+        "image at lower-right, medium (x 0.72-0.93, y 0.66-0.82)",
+        "text at bottom-right, medium (x 0.72-0.95, y 0.92-0.97)",
+        "block at middle-right, narrow (x 0.72-0.81, y 0.46-0.57)",
+        "block at middle-right, narrow (x 0.75-0.90, y 0.52-0.58)",
+        "text at top-left, narrow (x 0.07-0.22, y 0.03-0.07)",
+        "block at top-left, narrow (x 0.17-0.25, y 0.05-0.10)",
+        "text at top-left, narrow (x 0.08-0.20, y 0.08-0.11)"
+      ],
+      "review": {
+        "missing_components": [
+          "[geometry] image region at lower-left, medium (x 0.03-0.28, y 0.48-0.85) has no matching element",
+          "[geometry] image region at lower-right, medium (x 0.72-0.93, y 0.66-0.82) has no matching element",
+          "[geometry] text region at bottom-right, medium (x 0.72-0.95, y 0.92-0.97) has no matching element"
+        ],
+        "alignment_errors": [
+          "The right-hand side content cards are rendered as horizontal banner cards instead of the sketch layout where text is on the left and a square image placeholder is on the right within each card."
+        ],
+        "fix_instructions": [
+          "Modify the right-side cards to use a flex row layout (flex flex-row) containing a text description area on the left and a square image box on the right.",
+          "Ensure the main grid uses a two-column layout (grid-cols-[300px_1fr]) to properly separate the left sidebar and the main content cards."
+        ],
+        "layout_score": 9
+      },
+      "accepted": true,
+      "note": "kept: not worse than v0",
+      "seconds": 18.98,
+      "tokens": 2745
+    },
+    {
+      "iteration": 2,
+      "html": "v2.html",
+      "screenshot": "v2.png",
+      "edit": "In \"view details\" i want the details to appear when i click it",
+      "diff": "edit_v2.diff",
+      "accepted": true,
+      "note": "your edit, 19 line(s) changed",
+      "seconds": 11.98,
+      "tokens": 2275
+    }
+  ],
+  "best": 1,
+  "final": 2,
+  "stop_reason": "reached max iterations",
+  "total_seconds": 49.8,
+  "total_tokens": 8000
+}

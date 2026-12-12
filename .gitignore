@@ -1,0 +1,35 @@
+# Secrets: never commit keys
+.env
+.env.*
+!.env.example
+*.key
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+
+# Generated data (app runs, previews, benchmark output, exports)
+runs/
+data/
+site/
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

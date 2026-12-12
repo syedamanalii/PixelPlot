@@ -1,0 +1,57 @@
+@font-face {
+  font-family: Nunito;
+  src: url("/app/static/Nunito.woff") format("woff");
+  font-weight: 200 1000;
+}
+
+body {
+  margin: 0;
+  font-family: Nunito, "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: transparent;
+  color: #2B2A28;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+button {
+  border: 1.5px solid #E3DACB;
+  background: #fff;
+  color: #2B2A28;
+  border-radius: 10px;
+  padding: 5px 12px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #2B2A28;
+}
+
+button.active {
+  background: #FDEBDD;
+  border-color: #E8590C;
+  color: #B8460A;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 2px dashed #D6CCBB;
+  border-radius: 14px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.hint {
+  color: #77706A;
+  font-size: 12.5px;
+  margin-top: 6px;
+}

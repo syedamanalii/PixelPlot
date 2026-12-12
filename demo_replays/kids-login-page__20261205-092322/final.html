@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KidsFun - Sign Up &amp; Login</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 min-h-screen flex items-center justify-center p-4">
+<main class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-yellow-300 w-full max-w-2xl px-8 py-6 relative overflow-hidden">
+<!-- Decorative background shapes matching sketch layout expectations -->
+<div class="absolute top-0 left-0 w-24 h-24 bg-yellow-200/50 rounded-br-full pointer-events-none"></div>
+<div class="absolute top-0 right-0 w-32 h-32 bg-pink-200/50 rounded-bl-full pointer-events-none"></div>
+<!-- Top Navigation / Header Tabs aligned cleanly -->
+<header class="flex justify-start items-center gap-6 mb-6 pb-2 pt-2">
+<button class="text-3xl font-extrabold text-purple-600 transition transform hover:scale-105 focus:outline-none underline decoration-yellow-400 decoration-4 underline-offset-8" id="tab-signup">
+                Sign Up
+            </button>
+<button class="text-3xl font-extrabold text-gray-400 transition transform hover:scale-105 focus:outline-none" id="tab-login">
+                Login
+            </button>
+</header>
+<!-- Form Section -->
+<form class="space-y-4 relative z-10" id="auth-form" onsubmit="event.preventDefault();">
+<!-- Row 1: Name & Last Name -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+<div class="space-y-1">
+<label class="block font-bold text-base text-purple-700" for="name">Name</label>
+<input class="w-full px-4 py-2.5 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-200 transition" id="name" placeholder="e.g. Bobby" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="block font-bold text-base text-purple-700" for="lastName">Last Name</label>
+<input class="w-full px-4 py-2.5 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-200 transition" id="lastName" placeholder="e.g. Star" type="text"/>
+</div>
+</div>
+<!-- Row 2: Phone & E-mail -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+<div class="space-y-1">
+<label class="block font-bold text-base text-purple-700" for="phone">Phone</label>
+<input class="w-full px-4 py-2.5 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-200 transition" id="phone" placeholder="e.g. (555) 123-4567" type="tel"/>
+</div>
+<div class="space-y-1">
+<label class="block font-bold text-base text-purple-700" for="email">E-mail</label>
+<input class="w-full px-4 py-2.5 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-200 transition" id="email" placeholder="bobby@kidsfun.com" type="email"/>
+</div>
+</div>
+<!-- Row 3: Password & Confirm Password -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+<div class="space-y-1">
+<label class="block font-bold text-base text-purple-700" for="password">Password</label>
+<input class="w-full px-4 py-2.5 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-200 transition" id="password" placeholder="••••••••" type="password"/>
+</div>
+<div class="space-y-1">
+<label class="block font-bold text-base text-purple-700" for="confirmPassword">Confirm Password</label>
+<input class="w-full px-4 py-2.5 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 text-gray-700 placeholder-gray-400 focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-200 transition" id="confirmPassword" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Terms & Conditions and Submit Button Footer Row matching Sketch Layout -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 pb-2">
+<!-- Terms and Conditions Checkbox -->
+<div class="flex items-center gap-3 cursor-pointer self-start sm:self-center" id="terms-container">
+<input class="w-5 h-5 rounded-md border-2 border-purple-400 text-pink-500 focus:ring-pink-300 cursor-pointer" id="terms" type="checkbox"/>
+<label class="text-xs sm:text-sm font-semibold text-gray-600 select-none" for="terms">
+                        I agree to Terms and Conditions
+                    </label>
+</div>
+<!-- Sign Up / Login Button -->
+<div class="w-full sm:w-auto flex justify-end">
+<button class="px-8 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-extrabold text-lg rounded-2xl shadow-lg shadow-purple-300 hover:from-pink-600 hover:to-purple-700 transform hover:scale-105 active:scale-95 transition focus:outline-none focus:ring-4 focus:ring-pink-300" id="submit-btn" type="submit">
+                        Sign Up
+                    </button>
+</div>
+</div>
+</form>
+</main>
+<!-- Vanilla JS for interactive tab switching -->
+<script>
+        const tabSignup = document.getElementById('tab-signup');
+        const tabLogin = document.getElementById('tab-login');
+        const submitBtn = document.getElementById('submit-btn');
+
+        const nameContainer = document.getElementById('name').parentElement;
+        const lastNameContainer = document.getElementById('lastName').parentElement;
+        const phoneContainer = document.getElementById('phone').parentElement;
+        const confirmContainer = document.getElementById('confirmPassword').parentElement;
+        const termsContainer = document.getElementById('terms-container');
+
+        tabSignup.addEventListener('click', () => {
+            tabSignup.className = "text-3xl font-extrabold text-purple-600 transition transform hover:scale-105 focus:outline-none underline decoration-yellow-400 decoration-4 underline-offset-8";
+            tabLogin.className = "text-3xl font-extrabold text-gray-400 transition transform hover:scale-105 focus:outline-none";
+            
+            // Show all fields for Sign Up
+            nameContainer.style.display = "block";
+            lastNameContainer.style.display = "block";
+            phoneContainer.style.display = "block";
+            confirmContainer.style.display = "block";
+            termsContainer.style.display = "flex";
+            
+            submitBtn.textContent = "Sign Up";
+        });
+
+        tabLogin.addEventListener('click', () => {
+            tabLogin.className = "text-3xl font-extrabold text-purple-600 transition transform hover:scale-105 focus:outline-none underline decoration-yellow-400 decoration-4 underline-offset-8";
+            tabSignup.className = "text-3xl font-extrabold text-gray-400 transition transform hover:scale-105 focus:outline-none";
+            
+            // Hide extra fields for Login layout sketch equivalence
+            nameContainer.style.display = "none";
+            lastNameContainer.style.display = "none";
+            phoneContainer.style.display = "none";
+            confirmContainer.style.display = "none";
+            termsContainer.style.display = "none";
+            
+            submitBtn.textContent = "Login";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="Nunito, 'Segoe UI', Arial, sans-serif">
+  <title>PixelPlot architecture: a closed loop that writes, renders, checks and fixes a web page from a sketch</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2B2A28"/>
+    </marker>
+    <marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E8590C"/>
+    </marker>
+    <style>
+      .box { fill:#FFFFFF; stroke:#2B2A28; stroke-width:2; }
+      .ai { fill:#FDEBDD; stroke:#2B2A28; stroke-width:2; }
+      .tool { fill:#EEF3EA; stroke:#2B2A28; stroke-width:2; }
+      .t { font-size:17px; font-weight:800; fill:#2B2A28; }
+      .s { font-size:13px; fill:#5E5953; }
+      .lbl { font-size:13px; fill:#5E5953; font-style:italic; }
+      .line { stroke:#2B2A28; stroke-width:2; fill:none; }
+      .loop { stroke:#E8590C; stroke-width:2.5; fill:none; stroke-dasharray:7 5; }
+      .h { font-size:26px; font-weight:800; fill:#2B2A28; }
+    </style>
+  </defs>
+    <rect width="1200" height="520" fill="#FBF8F1"/>
+  <text x="40" y="50" class="h">PixelPlot: sketch → web page, with a self-correcting loop</text>
+  <text x="40" y="76" class="s">Orange = Gemini calls. Green = plain code (no AI).</text>
+  <rect x="40" y="120" width="170" height="120" rx="14" class="box"/>
+  <text x="125.0" y="150" class="t" text-anchor="middle">Sketch</text>
+  <text x="125.0" y="174" class="s" text-anchor="middle">upload, draw</text>
+  <text x="125.0" y="193" class="s" text-anchor="middle">or example</text>
+  <text x="125.0" y="212" class="s" text-anchor="middle">(optional photo cleanup)</text>
+  <rect x="250" y="120" width="170" height="120" rx="14" class="ai"/>
+  <text x="335.0" y="150" class="t" text-anchor="middle">1 · Generate</text>
+  <text x="335.0" y="174" class="s" text-anchor="middle">HTML + Tailwind</text>
+  <text x="335.0" y="193" class="s" text-anchor="middle">version v0</text>
+  <rect x="460" y="120" width="190" height="120" rx="14" class="tool"/>
+  <text x="555.0" y="150" class="t" text-anchor="middle">2 · Render</text>
+  <text x="555.0" y="174" class="s" text-anchor="middle">headless Chromium:</text>
+  <text x="555.0" y="193" class="s" text-anchor="middle">screenshot +</text>
+  <text x="555.0" y="212" class="s" text-anchor="middle">element boxes</text>
+  <rect x="690" y="120" width="200" height="120" rx="14" class="ai"/>
+  <text x="790.0" y="150" class="t" text-anchor="middle">3 · Review</text>
+  <text x="790.0" y="174" class="s" text-anchor="middle">score 1-10, missing parts,</text>
+  <text x="790.0" y="193" class="s" text-anchor="middle">fixes + layout IoU</text>
+  <text x="790.0" y="212" class="s" text-anchor="middle">vs the sketch</text>
+  <rect x="950" y="120" width="215" height="120" rx="14" class="box"/>
+  <text x="1057.5" y="150" class="t" text-anchor="middle">Your page</text>
+  <text x="1057.5" y="174" class="s" text-anchor="middle">side by side, live preview,</text>
+  <text x="1057.5" y="193" class="s" text-anchor="middle">download HTML,</text>
+  <text x="1057.5" y="212" class="s" text-anchor="middle">save as offline replay</text>
+  <rect x="690" y="330" width="200" height="110" rx="14" class="ai"/>
+  <text x="790.0" y="360" class="t" text-anchor="middle">4 · Fix</text>
+  <text x="790.0" y="384" class="s" text-anchor="middle">apply the fixes to</text>
+  <text x="790.0" y="403" class="s" text-anchor="middle">the best version so far</text>
+  <rect x="400" y="330" width="250" height="110" rx="14" class="tool"/>
+  <text x="525.0" y="360" class="t" text-anchor="middle">Keep or roll back</text>
+  <text x="525.0" y="384" class="s" text-anchor="middle">keep only if score AND IoU</text>
+  <text x="525.0" y="403" class="s" text-anchor="middle">are not worse</text>
+  <line x1="210" y1="180" x2="248" y2="180" class="line" marker-end="url(#arrow)"/>
+  <line x1="420" y1="180" x2="458" y2="180" class="line" marker-end="url(#arrow)"/>
+  <line x1="650" y1="180" x2="688" y2="180" class="line" marker-end="url(#arrow)"/>
+  <line x1="890" y1="180" x2="948" y2="180" class="line" marker-end="url(#arrow)"/>
+  <text x="920" y="112" class="lbl" text-anchor="middle">score ≥ 9</text>
+  <path d="M790 240 L790 328" class="loop" marker-end="url(#arrowO)"/>
+  <text x="800" y="290" class="lbl">needs work (up to 3 rounds)</text>
+  <path d="M690 385 L652 385" class="loop" marker-end="url(#arrowO)"/>
+  <path d="M525 330 L525 242" class="loop" marker-end="url(#arrowO)"/>
+  <text x="535" y="290" class="lbl">render the new version</text>
+  <text x="40" y="490" class="s">Every run saves all versions, screenshots and reviews in runs/&lt;name&gt;/ with a trace.json of times and tokens.</text>
+</svg>

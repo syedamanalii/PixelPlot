@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InspireBuy - Visual Discovery &amp; Shopping</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 min-h-screen flex items-center justify-center p-4">
+<!-- Mobile Device Frame Container -->
+<div class="w-full max-w-sm bg-white rounded-[3rem] shadow-2xl overflow-hidden border-8 border-slate-900 relative flex flex-col justify-between">
+<!-- Header / Row 1 -->
+<header class="flex items-center justify-between px-5 py-3 border-b border-slate-100 bg-white/80 backdrop-blur-md sticky top-0 z-20">
+<!-- Menu Icon -->
+<button aria-label="Menu" class="text-slate-700 hover:text-indigo-600 transition-colors p-1">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Search Box 'SEARCH...' -->
+<div class="relative mx-3 flex-1 max-w-[170px]">
+<span class="absolute inset-y-0 left-0 flex items-center pl-2.5 pointer-events-none text-slate-400">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+<input aria-label="Search" class="w-full bg-slate-100 text-xs text-slate-800 placeholder-slate-400 pl-8 pr-2 py-1.5 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-all uppercase tracking-wider font-medium" placeholder="SEARCH..." type="text"/>
+</div>
+<!-- Icons: Profile & Cart (Row 1) -->
+<div class="flex items-center space-x-3 text-slate-700">
+<!-- Icon 'profile' -->
+<button aria-label="Profile" class="hover:text-indigo-600 transition-colors p-1">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Icon 'cart' -->
+<button aria-label="Cart" class="hover:text-indigo-600 transition-colors p-1 relative">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="absolute -top-1 -right-1 bg-pink-500 text-white text-[10px] w-3.5 h-3.5 rounded-full flex items-center justify-center font-bold">1</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 bg-slate-50/50 pb-5">
+<!-- Row 2: Image Carousel & Wishlist -->
+<section class="relative bg-gradient-to-b from-purple-50/40 to-white py-5 px-4 flex flex-col items-center border-b border-slate-100">
+<!-- Image Container with Previous & Next & Wishlist -->
+<div class="relative w-full max-w-[280px] flex items-center justify-between">
+<!-- Icon 'previous' -->
+<button aria-label="Previous image" class="z-10 bg-white/90 hover:bg-white text-slate-800 p-2 rounded-full shadow-md hover:scale-105 transition-all" id="prev-btn">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Image (Centre) with Wishlist button inside top-right corner -->
+<div class="w-40 h-40 rounded-3xl overflow-hidden shadow-lg bg-gradient-to-tr from-pink-400 via-purple-400 to-indigo-500 relative flex items-center justify-center group mx-2">
+<img alt="Handmade Ceramic Vase in Sunset Glow" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300" id="carousel-img" src="placeholder.png"/>
+<div class="absolute inset-0 bg-black/10"></div>
+<!-- Icon 'wishlist' (middle-right, inside upper-right of image frame matching sketch) -->
+<button aria-label="Add to Wishlist" class="absolute top-2.5 right-2.5 z-20 bg-white/90 hover:bg-white text-slate-700 hover:text-pink-500 p-1.5 rounded-full shadow-md transition-all" id="wishlist-btn">
+<svg class="w-4 h-4" fill="none" id="wishlist-icon" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Icon 'next' -->
+<button aria-label="Next image" class="z-10 bg-white/90 hover:bg-white text-slate-800 p-2 rounded-full shadow-md hover:scale-105 transition-all" id="next-btn">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Carousel 'dots' (centre) -->
+<div class="flex items-center space-x-2 mt-3">
+<span class="dot w-2.5 h-2.5 rounded-full bg-indigo-600 transition-all cursor-pointer" data-index="0"></span>
+<span class="dot w-2 h-2 rounded-full bg-slate-300 transition-all cursor-pointer" data-index="1"></span>
+<span class="dot w-2 h-2 rounded-full bg-slate-300 transition-all cursor-pointer" data-index="2"></span>
+</div>
+</section>
+<!-- Row 3: Product Details & Actions -->
+<section class="px-6 pt-4 flex flex-col items-center text-center space-y-3">
+<!-- Heading 'Product Title' -->
+<div class="w-full max-w-[240px]">
+<h1 class="text-base font-bold text-slate-800 tracking-tight">Boho Ceramic Art Vase</h1>
+</div>
+<!-- Text 'description lines' (narrower width per critique) -->
+<div class="w-full max-w-[220px] space-y-1 text-slate-500 text-xs leading-relaxed">
+<p>Elevate your space with this artisan-crafted ceramic vase, featuring unique textured lines.</p>
+</div>
+<!-- Dropdown 'COLOR' -->
+<div class="w-full max-w-[190px] pt-1">
+<div class="relative">
+<select aria-label="Color" class="w-full appearance-none bg-white border border-slate-200 text-slate-700 text-xs font-medium py-2 px-3 pr-7 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer">
+<option value="terracotta">COLOR: Terracotta</option>
+<option value="sage">COLOR: Sage Green</option>
+<option value="cream">COLOR: Matte Cream</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-500">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Quantity Stepper '1' -->
+<div class="inline-flex items-center justify-between bg-white border border-slate-200 rounded-full shadow-sm px-3 py-1 w-36">
+<button aria-label="Decrease quantity" class="text-slate-500 hover:text-indigo-600 font-bold px-2 py-0.5 transition-colors" id="decrease-qty">
+                        −
+                    </button>
+<span class="text-xs font-semibold text-slate-800" id="quantity-display">1</span>
+<button aria-label="Increase quantity" class="text-slate-500 hover:text-indigo-600 font-bold px-2 py-0.5 transition-colors" id="increase-qty">
+                        +
+                    </button>
+</div>
+<!-- Button 'ADD TO TROLLEY' (narrower width per critique) -->
+<div class="w-full max-w-[200px] pt-1">
+<button class="w-full bg-slate-900 hover:bg-indigo-600 text-white font-bold py-2.5 px-4 rounded-full shadow-md hover:shadow-lg transition-all text-[11px] tracking-widest uppercase" id="add-to-trolley-btn">
+                        ADD TO TROLLEY
+                    </button>
+</div>
+</section>
+</main>
+<!-- Bottom Home Indicator Bar for realism -->
+<div class="bg-white py-2 flex justify-center border-t border-slate-100">
+<div class="w-32 h-1 bg-slate-200 rounded-full"></div>
+</div>
+</div>
+<!-- Vanilla JavaScript for interactive UI elements -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Quantity Stepper Logic
+            const decreaseBtn = document.getElementById('decrease-qty');
+            const increaseBtn = document.getElementById('increase-qty');
+            const qtyDisplay = document.getElementById('quantity-display');
+            let quantity = 1;
+
+            decreaseBtn.addEventListener('click', () => {
+                if (quantity > 1) {
+                    quantity--;
+                    qtyDisplay.textContent = quantity;
+                }
+            });
+
+            increaseBtn.addEventListener('click', () => {
+                quantity++;
+                qtyDisplay.textContent = quantity;
+            });
+
+            // Wishlist Toggle Logic
+            const wishlistBtn = document.getElementById('wishlist-btn');
+            const wishlistIcon = document.getElementById('wishlist-icon');
+            let isWishlisted = false;
+
+            wishlistBtn.addEventListener('click', () => {
+                isWishlisted = !isWishlisted;
+                if (isWishlisted) {
+                    wishlistIcon.setAttribute('fill', '#ec4899');
+                    wishlistIcon.setAttribute('stroke', '#ec4899');
+                    wishlistBtn.classList.add('bg-pink-50');
+                } else {
+                    wishlistIcon.setAttribute('fill', 'none');
+                    wishlistIcon.setAttribute('stroke', 'currentColor');
+                    wishlistBtn.classList.remove('bg-pink-50');
+                }
+            });
+
+            // Simple Carousel Mock Logic
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const dots = document.querySelectorAll('.dot');
+            const carouselImg = document.getElementById('carousel-img');
+
+            const images = [
+                { src: 'placeholder.png', title: 'Boho Ceramic Art Vase - Terracotta' },
+                { src: 'placeholder.png', title: 'Boho Ceramic Art Vase - Side Profile' },
+                { src: 'placeholder.png', title: 'Boho Ceramic Art Vase - Styled Room' }
+            ];
+            let currentIndex = 0;
+
+            function updateCarousel(index) {
+                currentIndex = index;
+                dots.forEach((dot, idx) => {
+                    if (idx === currentIndex) {
+                        dot.classList.remove('bg-slate-300', 'w-2', 'h-2');
+                        dot.classList.add('bg-indigo-600', 'w-2.5', 'h-2.5');
+                    } else {
+                        dot.classList.remove('bg-indigo-600', 'w-2.5', 'h-2.5');
+                        dot.classList.add('bg-slate-300', 'w-2', 'h-2');
+                    }
+                });
+            }
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % images.length;
+                updateCarousel(currentIndex);
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                updateCarousel(currentIndex);
+            });
+
+            dots.forEach((dot, idx) => {
+                dot.addEventListener('click', () => {
+                    updateCarousel(idx);
+                });
+            });
+
+            // Add to Trolley Animation / Feedback
+            const trolleyBtn = document.getElementById('add-to-trolley-btn');
+            trolleyBtn.addEventListener('click', () => {
+                const originalText = trolleyBtn.textContent;
+                trolleyBtn.textContent = 'ADDED ✓';
+                trolleyBtn.classList.remove('bg-slate-900', 'hover:bg-indigo-600');
+                trolleyBtn.classList.add('bg-emerald-600');
+                
+                setTimeout(() => {
+                    trolleyBtn.textContent = originalText;
+                    trolleyBtn.classList.remove('bg-emerald-600');
+                    trolleyBtn.classList.add('bg-slate-900', 'hover:bg-indigo-600');
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+--- v1/index.html
++++ v2/index.html
+@@ -1,4 +1,3 @@
+ <!DOCTYPE html>
+-
+ <html lang="en">
+ <head>
+@@ -86,6 +85,10 @@
+ </div>
+ <p class="text-sm text-neutral-600 leading-relaxed">Migrating legacy monolithic infrastructure to microservices on AWS architecture. Responsible for containerization and CI/CD pipelines.</p>
++<div id="details-1" class="hidden text-xs text-neutral-700 bg-neutral-50 p-2 rounded border border-neutral-200 mt-2">
++<p><strong>Tech Stack:</strong> Docker, Kubernetes, AWS ECS, Terraform</p>
++<p class="mt-1"><strong>Timeline:</strong> Q1 2026 - Q3 2026 (On Track)</p>
++</div>
+ <div class="pt-2">
+-<button class="inline-flex items-center gap-1.5 text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1 rounded transition-colors">
++<button onclick="document.getElementById('details-1').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1 rounded transition-colors">
+ <svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg> View Details
+                             </button>
+@@ -104,6 +107,10 @@
+ </div>
+ <p class="text-sm text-neutral-600 leading-relaxed">Recruited through technical referral program in Q3 2022. Completed rigorous full-stack evaluation with outstanding architectural design scores.</p>
++<div id="details-2" class="hidden text-xs text-neutral-700 bg-neutral-50 p-2 rounded border border-neutral-200 mt-2">
++<p><strong>Recruiter:</strong> Sarah Jenkins</p>
++<p class="mt-1"><strong>Initial Offer:</strong> Senior Software Engineer, Grade L5</p>
++</div>
+ <div class="pt-2">
+-<button class="inline-flex items-center gap-1.5 text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1 rounded transition-colors">
++<button onclick="document.getElementById('details-2').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1 rounded transition-colors">
+ <svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg> View Details
+                             </button>
+@@ -122,6 +129,10 @@
+ </div>
+ <p class="text-sm text-neutral-600 leading-relaxed">Consistently exceeded sprint goals, delivered 14 pull requests with zero critical production bugs. High peer review satisfaction score.</p>
++<div id="details-3" class="hidden text-xs text-neutral-700 bg-neutral-50 p-2 rounded border border-neutral-200 mt-2">
++<p><strong>Reviewer:</strong> David Miller (Engineering Director)</p>
++<p class="mt-1"><strong>Rating:</strong> Exceeds Expectations (4.8 / 5.0)</p>
++</div>
+ <div class="pt-2">
+-<button class="inline-flex items-center gap-1.5 text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1 rounded transition-colors">
++<button onclick="document.getElementById('details-3').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-800 px-3 py-1 rounded transition-colors">
+ <svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg> View Details
+                             </button>
