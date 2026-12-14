@@ -1,7 +1,3 @@
-"""Measure SketchForge on the Sketch2Code dataset: does fixing the page in rounds make it closer to the real page?
-
-Usage:  python benchmark.py --n 10 --rounds 3      (needs GEMINI_API_KEY in .env or the environment)
-"""
 import argparse
 import csv
 import json
@@ -31,7 +27,7 @@ def find_samples(root):
     """Pairs of (sketch.png, real page .html). Downloads the dataset the first time."""
     if not any(root.rglob("*.html")):
         root.mkdir(parents=True, exist_ok=True)
-        print("Downloading the Sketch2Code dataset (a few hundred MB, only once)…")
+        print("Downloading the dataset (a few hundred MB, only once)…")
         zip_path, _ = urllib.request.urlretrieve(DATASET_URL, root / "dataset.zip")
         zipfile.ZipFile(zip_path).extractall(root)
     samples = []
